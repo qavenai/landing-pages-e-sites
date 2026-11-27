@@ -21,6 +21,6 @@ https://qavenai.github.io/landing-pages-e-sites/<nome-da-pasta>/
 
 ## Publicação
 
-O site é servido pelo GitHub Pages direto da branch `main`. Ativação (só uma vez): **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+Tudo é editado na branch `main`. A cada push, o workflow `.github/workflows/publicar.yml` copia o conteúdo para a branch `gh-pages`, que é a que o GitHub Pages publica. Se o link não abrir, confira em **Settings → Pages** se a fonte está como **Deploy from a branch → `gh-pages` / `(root)`**.
 
 O arquivo `.nojekyll` na raiz faz o GitHub servir os arquivos como estão, sem processar com Jekyll.

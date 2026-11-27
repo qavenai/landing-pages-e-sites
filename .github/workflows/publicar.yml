@@ -1,0 +1,35 @@
+# Copia a branch main para a branch gh-pages a cada push.
+# O GitHub Pages publica a gh-pages; cada pasta vira um link:
+# https://qavenai.github.io/landing-pages-e-sites/<pasta>/
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Atualizar gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages-temp
+          git rm -rq --cached .github
+          rm -rf .github
+          touch .nojekyll
+          git add -A
+          git commit -qm "Publicar ${GITHUB_SHA::7}"
+          git push -f origin HEAD:gh-pages
